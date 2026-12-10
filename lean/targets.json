@@ -24,6 +24,30 @@
           "value": "该问题考察三粒子完全交换哈密顿量是否属于由同时施加于各粒子的自旋标签置换所生成的李代数，检验原文所设想的 P 表示与 Q 表示之间的代数联系。"
         }
       },
+      "review": {
+        "boundary_cases": "The configuration space includes repeated labels. The six generators include the identity, the transpositions and both cycles. Each distinct unordered pair of positions contributes once.",
+        "correspondence": {
+          "conclusion": "The target asserts H_S(1,3) ∈ L. The proposition is stated affirmatively so that a proof of its negation resolves the paper’s membership question.",
+          "correspondence": "The Q matrix postcomposes a configuration with a state permutation, the P matrix precomposes it with a position swap, and the three P matrices form the Hamiltonian tested against the complex Lie span.",
+          "definitions": "Definition 4 supplies the tensor lift of state permutations. Section 6 recalls the spanning family of lifted Qα for L. Equation (6) and Proposition 2 supply the complete particle exchange sum.",
+          "hypotheses": "The spin is one, the particle count is three, the field is complex, and the full tensor-product space has dimension 27. The frozen target treats these conditions as fixed data.",
+          "reviewer": "site-review-OeeDnziY19tHCyFS5zcMkRbwm9jIZgaDFWiEGt6ElSU",
+          "scope": "This registration covers the specified Schrödinger Hamiltonian for (S,N)=(1,3) and the full lifted Q-representation. Section 6 asks a separate membership question about its dual-space construction.",
+          "source_statement": "Section 3.1 asks whether the Schrödinger Hamiltonian belongs to L. The preceding paragraph explicitly discusses (S,N)=(1,3), and Proposition 2 identifies the corresponding Hamiltonian with the particle transposition class sum."
+        },
+        "dependencies": "The matrix action depends on Definition 4 and the exchange sum on Equation (6) and Proposition 2. Lean uses the associative-ring Lie bracket and the Mathlib Lie span.",
+        "domains": "Complex endomorphisms of the full tensor space are represented by square matrices whose row and column indices are functions from Fin 3 to Fin 3.",
+        "evidence": {
+          "audit_sha256": "c8c490c8468757161f253647dbceac1f81acbadfee5d71d65c4d824722cb2e2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa682be90c80afc8f8cc4c3312420fc5a1d3d219873aa8122f80522a3b838ed1"
+        },
+        "nonvacuity": "All 27 configurations are present, the global identity gives the identity matrix, and the exchange sum acts by three on every constant configuration.",
+        "preparer": "site-publication-96d80f8a1c87976e7a8f2f3f68f88ad903c58a52",
+        "reviewer": "site-review-OeeDnziY19tHCyFS5zcMkRbwm9jIZgaDFWiEGt6ElSU",
+        "source_sha256": "199550c6eb3c48b78cbd6c5797107080144929ed79803864ed1bdefe840ec7da",
+        "target_digest": "a75ce1f708bfa0b134e534646a3a7ef7fd29d310d4532d62ea2aa010935898db"
+      },
       "source": {
         "authors": [
           "Charlie Jeudy",
@@ -35,7 +59,7 @@
         "revision": "96d80f8a1c87976e7a8f2f3f68f88ad903c58a52",
         "sha256": "199550c6eb3c48b78cbd6c5797107080144929ed79803864ed1bdefe840ec7da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a75ce1f708bfa0b134e534646a3a7ef7fd29d310d4532d62ea2aa010935898db"
     }
   }

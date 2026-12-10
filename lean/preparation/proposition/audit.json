@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The complete tensor basis includes repeated labels, constant configurations and configurations in which all three labels are distinct.",
+      "clause": "spin-and-configuration-space",
+      "conclusion": "The Lean ambient matrix ring represents complex endomorphisms of the same 27-dimensional tensor-product space used by the paper.",
+      "definitions": "The three spin basis labels and the three positions are indexed by Fin 3. Their function type indexes the elementary tensor basis of the complex space.",
+      "dependencies": "The ambient space uses the finite function type Fin 3 → Fin 3 and complex matrices. These data supply the row and column indices used throughout the target.",
+      "hypotheses": "The tensor product carries complex scalars and one spin-one factor per particle. The single finite space exhausts the domain of the membership question.",
+      "nonvacuity": "Each position has three possible labels and there are three positions, producing 27 configurations, including the constant zero configuration.",
+      "quantifiers": "The spin and particle number are fixed to S=1 and N=3. Both row and column indices range over all label assignments to the three particle positions.",
+      "scope_and_credit": "Jeudy and Rouleux specify the spin setting and use the full tensor space. The frozen target chooses the explicit labeling 0, 1, 2 for positions and states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity leaves every configuration fixed. A transposition fixes each occurrence of the third label, including the corresponding constant configuration.",
+      "clause": "global-label-action",
+      "conclusion": "The matrix entry is one exactly in row α composed with y of column y, and is zero in every other row of that column.",
+      "definitions": "Definition 4 tensors a single state permutation across all factors. Its output on a basis input y is the basis configuration α composed with y.",
+      "dependencies": "The generator set depends on the full configuration basis and Definition 4’s global tensor lift. The Lean encoding uses matrix entries and ordinary function composition.",
+      "hypotheses": "Each selected label map is a bijection of Fin 3, supplied by Equiv.Perm. The same α appears in the output condition at every position.",
+      "nonvacuity": "The six label permutations act on an inhabited basis. The identity gives an identity matrix, and the distinct label permutations give distinct actions on constant configurations.",
+      "quantifiers": "Lean takes the range over every permutation of the three labels. For every basis column y, the same selected permutation acts at all three positions.",
+      "scope_and_credit": "The simultaneous label action is the paper’s Q-representation. The paper describes its transpositions, its cycles and the full lifted family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full list of generators includes the identity, the three transpositions and both cycles. Including the identity also retains scalar multiples of that matrix.",
+      "clause": "complex-lie-span",
+      "conclusion": "Lean L is the complex Lie span in the ambient matrix Lie algebra, matching the frozen manuscript’s generated subalgebra.",
+      "definitions": "The bracket is the associative-matrix commutator AB minus BA. The local LieRing instance on the matrix type supplies this operation to the Lie span.",
+      "dependencies": "The construction uses the local associative-ring Lie bracket, the global-action range and Mathlib’s LieSubalgebra.lieSpan.",
+      "hypotheses": "The scalar field is complex and the operations are on endomorphisms of the full tensor space. The generators are the globally lifted matrices.",
+      "nonvacuity": "The identity matrix acts nontrivially on every basis vector. The ambient matrix algebra is itself a Lie subalgebra containing all generators.",
+      "quantifiers": "The generated subalgebra contains the entire range of the six lifted matrices and is the least complex Lie subalgebra containing that range.",
+      "scope_and_credit": "The source first discusses the lifted transpositions and later describes L as spanned by the lifted Qα. The frozen manuscript uses the full six-matrix family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each transposition is its own inverse and fixes the unused position. It also fixes basis configurations with equal labels at the two exchanged positions.",
+      "clause": "particle-exchange",
+      "conclusion": "The three Lean summands implement the tensor-factor swaps separately for positions 0 and 1, positions 0 and 2, and positions 1 and 2.",
+      "definitions": "Exchanging positions i and j replaces each configuration y by y composed with the transposition of those two positions. Matrix row x records that output.",
+      "dependencies": "The construction uses the same tensor basis as the Q-representation and the P-representation’s transposition operators from Section 2.",
+      "hypotheses": "Each exchanged pair consists of two distinct positions in Fin 3. Spin labels remain the values of the permuted entries of the configuration.",
+      "nonvacuity": "There are exactly three distinct unordered pairs of positions. A basis configuration assigning unequal labels to any chosen pair is moved by that swap.",
+      "quantifiers": "For each unordered pair of distinct sites, the entry condition applies to all basis input configurations y and all basis output configurations x.",
+      "scope_and_credit": "Schrödinger supplies the exchange polynomial used by Jeudy and Rouleux. Their P-representation identifies the spin-one operators with particle exchanges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum has three terms even when some swaps agree on an individual basis vector. The target retains every contribution with unit coefficient.",
+      "clause": "complete-schrodinger-sum",
+      "conclusion": "The three explicit matrix additions in Lean give exactly P₀₁ + P₀₂ + P₁₂ and hence the operator H_S(1,3) queried in the manuscript.",
+      "definitions": "The complete Schrödinger exchange Hamiltonian is the sum of the transposition class in the particle permutation representation, expressed in the chosen tensor basis.",
+      "dependencies": "The identity of H with the exchange sum uses Equation (6), Proposition 2, and the three separately specified tensor-factor swaps.",
+      "hypotheses": "Proposition 2 specializes Equation (6) to spin one and three particles and specifies the full transposition class in that case.",
+      "nonvacuity": "All three swaps fix a constant configuration, so the summed operator acts on that basis vector as multiplication by three over the complex numbers.",
+      "quantifiers": "All three unordered particle pairs occur exactly once. The coefficients of the three exchange matrices are each one.",
+      "scope_and_credit": "Jeudy and Rouleux identify this class sum in Proposition 2. The object in the target is the Schrödinger Hamiltonian H_S(1,3) defined by their Equation (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement concerns spin one and three particles. The enlarged space L₁ + L₁* with its separately stated membership expectation is specified in Section 6.",
+      "clause": "positive-membership",
+      "conclusion": "The question is encoded as positive membership H ∈ L. The proposed administrator proof file supplies a theorem of the negation of this same proposition.",
+      "definitions": "The paper’s Schrödinger Hamiltonian in the expectation is the operator H_S defined in Equation (6). At (1,3), Proposition 2 binds it to the three-exchange sum.",
+      "dependencies": "The final line compares the class sum H and the lift-generated Lie span L directly. It depends only on the preceding definitions in the target.",
+      "hypotheses": "The finite tensor basis, complex commutator Lie algebra, and two permutation actions supply all data. The introductory comparison of CSCOs is the authors’ motivation.",
+      "nonvacuity": "The membership test compares a concrete endomorphism and an inhabited Lie subalgebra of the same matrix algebra, with a nonzero Hamiltonian on the tensor basis.",
+      "quantifiers": "The target is one closed proposition about the fixed Hamiltonian and fixed Lie algebra for (S,N)=(1,3). The universal generator and summation scopes are internal to those definitions.",
+      "scope_and_credit": "Charlie Jeudy and Michel Rouleux formulate the expectation in the 2024 preprint. The fixed TrureTuring module supplies the later formal refutation of this instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa682be90c80afc8f8cc4c3312420fc5a1d3d219873aa8122f80522a3b838ed1",
+  "repository": "lean4human/L4H-20261210-012344-95F0-jeudy-rouleux-global-permutation-lie",
+  "reviewer_operation": "site-review-OeeDnziY19tHCyFS5zcMkRbwm9jIZgaDFWiEGt6ElSU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For the fixed spin-one, three-particle instance, the frozen source fully specifies the tensor basis, global state permutations, complex commutator Lie span, individual particle swaps, complete transposition class sum, and affirmative membership proposition. Each item has a literal anchor in the manuscript and the Lean target. The connection of the paper’s P_S wording to H_S(1,3) follows from Equation (6), Proposition 2, and the paper’s later use of H_S for the Schrödinger Hamiltonian. The p. 10 recall of L provides the full lifted family. The paper’s distinct question about L₁ + L₁* is recorded at its own coordinate.",
+  "source_digest": "199550c6eb3c48b78cbd6c5797107080144929ed79803864ed1bdefe840ec7da",
+  "target_id": "proposition"
+}
